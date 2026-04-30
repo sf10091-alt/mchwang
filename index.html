@@ -154,7 +154,9 @@ section{padding:100px 48px}
 .menu-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px}
 .menu-card{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);overflow:hidden;position:relative;transition:border-color 0.3s}
 .menu-card:hover{border-color:rgba(232,184,75,0.25)}
-.menu-img{height:160px;display:flex;align-items:center;justify-content:center;font-size:56px;border-bottom:1px solid rgba(255,255,255,0.06);transition:transform 0.4s;overflow:hidden}
+.menu-img{height:200px;display:flex;align-items:center;justify-content:center;font-size:56px;border-bottom:1px solid rgba(255,255,255,0.06);transition:transform 0.4s;overflow:hidden}
+.menu-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.5s ease,filter 0.4s ease;filter:brightness(0.88) saturate(1.1)}
+.menu-card:hover .menu-img img{transform:scale(1.07);filter:brightness(1) saturate(1.2)}
 .menu-card:hover .menu-img{transform:scale(1.06)}
 .menu-info{padding:24px}
 .menu-name{font-size:15px;font-weight:700;color:var(--white);margin-bottom:6px}
@@ -190,6 +192,19 @@ footer{background:#050c07;border-top:1px solid rgba(255,255,255,0.06);padding:48
 .brand-city{font-size:12px;color:rgba(255,255,255,0.3);letter-spacing:0.24em;margin-top:-8px}
 .brand-line{width:1px;height:80px;background:linear-gradient(to bottom,transparent,rgba(232,184,75,0.4),transparent);margin:24px auto}
 .brand-badge{font-size:13px;color:rgba(255,255,255,0.5);letter-spacing:0.08em}
+.hero-visual{position:absolute;right:320px;top:50%;transform:translateY(-50%);width:280px;height:280px;border-radius:50%;overflow:hidden;box-shadow:0 24px 80px rgba(0,0,0,0.55),0 0 0 1px rgba(232,184,75,0.2),0 0 60px rgba(232,184,75,0.08);animation:fadeUp 0.9s 0.6s ease both;z-index:2}
+.hero-visual img{width:100%;height:100%;object-fit:cover;display:block}
+.food-showcase{background:#060b08;padding:0;overflow:hidden}
+.showcase-strip{display:grid;grid-template-columns:repeat(4,1fr);height:300px}
+.showcase-item{overflow:hidden;position:relative}
+.showcase-item img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.6s ease,filter 0.5s ease;filter:brightness(0.7) saturate(1.1)}
+.showcase-item:hover img{transform:scale(1.08);filter:brightness(0.9) saturate(1.3)}
+.showcase-label{position:absolute;bottom:18px;left:18px;font-family:'Bebas Neue',sans-serif;font-size:16px;letter-spacing:0.1em;color:var(--white);text-shadow:0 2px 12px rgba(0,0,0,0.8);pointer-events:none}
+.showcase-label span{display:block;font-family:'Noto Sans KR',sans-serif;font-size:11px;font-weight:300;letter-spacing:0.04em;color:rgba(255,255,255,0.6);margin-top:2px}
+.showcase-item::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.55) 0%,transparent 55%);pointer-events:none}
+.brand-visual-img{position:absolute;inset:0;z-index:0;overflow:hidden;border-radius:4px}
+.brand-visual-img img{width:100%;height:100%;object-fit:cover;display:block;opacity:0.22;filter:saturate(0.7)}
+.brand-visual-inner{position:relative;z-index:1}
 </style>
 </head>
 <body>
@@ -241,6 +256,9 @@ footer{background:#050c07;border-top:1px solid rgba(255,255,255,0.06);padding:48
       <span>✓ 24시간 내 연락</span>
       <span>✓ 상담 후 의무사항 없음</span>
     </div>
+  </div>
+  <div class="hero-visual">
+    <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&h=600&q=85" alt="MOS Burger" loading="lazy">
   </div>
   <div class="hero-stats">
     <div class="hstat">
@@ -295,7 +313,7 @@ footer{background:#050c07;border-top:1px solid rgba(255,255,255,0.06);padding:48
   <p class="section-sub">매일 신선한 재료로 직접 조리합니다. 냉동 패티 없음. 일본 본사와 동일한 레시피.</p>
   <div class="menu-grid">
     <div class="menu-card">
-      <div class="menu-img" style="background:#1a1208;font-size:56px">🍔</div>
+      <div class="menu-img"><img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=400&h=200&q=80" alt="MOS 버거" loading="lazy"></div>
       <div class="menu-info">
         <div class="menu-name">MOS 버거</div>
         <div class="menu-desc">계약 농장 토마토 · 수제 미트소스 · 매일 아침 입고 재료</div>
@@ -303,7 +321,7 @@ footer{background:#050c07;border-top:1px solid rgba(255,255,255,0.06);padding:48
       </div>
     </div>
     <div class="menu-card">
-      <div class="menu-img" style="background:#0d1a0f;font-size:56px">🍙</div>
+      <div class="menu-img"><img src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=400&h=200&q=80" alt="라이스버거" loading="lazy"></div>
       <div class="menu-info">
         <div class="menu-name">라이스버거</div>
         <div class="menu-desc">일본 직수입 쌀 · 국내 경쟁사 어디에도 없는 유일한 메뉴</div>
@@ -311,7 +329,7 @@ footer{background:#050c07;border-top:1px solid rgba(255,255,255,0.06);padding:48
       </div>
     </div>
     <div class="menu-card">
-      <div class="menu-img" style="background:#1a1008;font-size:56px">🍗</div>
+      <div class="menu-img"><img src="https://images.unsplash.com/photo-1586190848861-99aa4a171e90?auto=format&fit=crop&w=400&h=200&q=80" alt="모스치킨" loading="lazy"></div>
       <div class="menu-info">
         <div class="menu-name">모스치킨</div>
         <div class="menu-desc">일본식 바삭한 프라이드 · 독자 시즈닝 레시피</div>
@@ -319,12 +337,33 @@ footer{background:#050c07;border-top:1px solid rgba(255,255,255,0.06);padding:48
       </div>
     </div>
     <div class="menu-card">
-      <div class="menu-img" style="background:#0f0d1a;font-size:40px;color:var(--gold)">✦</div>
+      <div class="menu-img"><img src="https://images.unsplash.com/photo-1551782450-a2132b4ba21d?auto=format&fit=crop&w=400&h=200&q=80" alt="계절 한정" loading="lazy"></div>
       <div class="menu-info">
         <div class="menu-name">계절 한정</div>
         <div class="menu-desc">분기별 신메뉴 출시 · 재방문 이유를 만드는 전략 메뉴</div>
         <div class="menu-link">전체 메뉴 보기 →</div>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="food-showcase">
+  <div class="showcase-strip">
+    <div class="showcase-item">
+      <img src="https://images.unsplash.com/photo-1553979459-d2229ba7433b?auto=format&fit=crop&w=600&h=300&q=80" alt="프리미엄 버거" loading="lazy">
+      <div class="showcase-label">프리미엄 버거<span>신선한 재료만 사용</span></div>
+    </div>
+    <div class="showcase-item">
+      <img src="https://images.unsplash.com/photo-1561758033-d89a9ad46330?auto=format&fit=crop&w=600&h=300&q=80" alt="시그니처 버거" loading="lazy">
+      <div class="showcase-label">시그니처<span>매일 아침 입고</span></div>
+    </div>
+    <div class="showcase-item">
+      <img src="https://images.unsplash.com/photo-1571091718767-18b5b1457add?auto=format&fit=crop&w=600&h=300&q=80" alt="클래식 버거" loading="lazy">
+      <div class="showcase-label">클래식 라인<span>38년 변하지 않는 맛</span></div>
+    </div>
+    <div class="showcase-item">
+      <img src="https://images.unsplash.com/photo-1596956470007-2bf6095e7e16?auto=format&fit=crop&w=600&h=300&q=80" alt="한정 메뉴" loading="lazy">
+      <div class="showcase-label">계절 한정<span>분기별 신메뉴</span></div>
     </div>
   </div>
 </section>
@@ -355,6 +394,9 @@ footer{background:#050c07;border-top:1px solid rgba(255,255,255,0.06);padding:48
       </div>
     </div>
     <div class="brand-visual reveal reveal-delay-2">
+      <div class="brand-visual-img">
+        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&h=440&q=80" alt="MOS Burger" loading="lazy">
+      </div>
       <div class="brand-visual-inner">
         <div class="brand-year">1972</div>
         <div class="brand-city">OSAKA · JAPAN</div>
